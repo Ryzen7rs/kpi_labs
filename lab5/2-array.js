@@ -1,7 +1,11 @@
 function array() {
-    const arr = [];
-    const get = (index) => arr[index];
-    get.push = (value) => arr.push(value);
-    get.pop = () => arr.pop();
-    return get;
+  const storage = [];
+
+  const atIndex = (idx) => storage[idx];
+  atIndex.push = (item) => storage.push(item);
+  atIndex.pop = () => storage.pop();
+
+  return atIndex;
 }
+
+module.exports = { array };

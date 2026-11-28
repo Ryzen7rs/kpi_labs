@@ -1,21 +1,23 @@
-function seq(...args) {
-    const last = args[args.length - 1];
-
-    if (typeof last === 'number') {
-        const functions = args.slice(0, -1);
-
-        if (!functions.every(x => typeof x === 'function')) {
-            throw new Error('All arguments must be functions');
-        }
-
-        return functions.reduceRight((number, fn) => fn(number), last);
+function ensureAllFunctions(items) {
+  for (const item of items) {
+    if (typeof item !== 'function') {
+      throw new Error('All arguments must be functions');
     }
-
-    if (!args.every(x => typeof x === 'function')) {
-        throw new Error('All arguments must be functions');
-    }
-
-    return function(...newArgs) {
-        return seq(...args, ...newArgs);
-    }
+  }
 }
+
+function seq(...sequence) {
+  const tail = sequence.at(-1);
+
+  if (typeof tail === 'number') {
+    const steps = sequence.slice(0, -1);
+    ensureAllFunctions(steps);
+    return steps.reduceRight((acc, step) => step(acc), tail);
+  }
+
+  ensureAllFunctions(sequence);
+
+  return (...nextSteps) => seq(...sequence, ...nextSteps);
+}
+
+module.exports = { seq };
