@@ -1,30 +1,34 @@
-function compose (...fns) {
-    if (!fns.every(x => typeof x === 'function')) {
-        throw new Error('All arguments must be functions');
+function compose(...steps) {
+  for (const step of steps) {
+    if (typeof step !== 'function') {
+      throw new Error('All arguments must be functions');
+    }
+  }
+
+  const listeners = [];
+
+  const composed = (initialValue) => {
+    if (steps.length === 0) {
+      return initialValue;
     }
 
-    const errorHandlers = [];
-
-    const f = (x) => {
-        if (fns.length === 0) {
-            return x;
-        }
-
-        try {
-            return fns.reduceRight((x, fn) => fn(x), x);
-        } catch (error) {
-            for (const handler of errorHandlers) {
-                handler(error);
-            }
-            return undefined;
-        }
+    try {
+      return steps.reduceRight((acc, step) => step(acc), initialValue);
+    } catch (err) {
+      for (const notify of listeners) {
+        notify(err);
+      }
+      return undefined;
     }
+  };
 
-    f.on = function(event, handler) {
-        if (event === 'error') {
-            errorHandlers.push(handler);
-        }
+  composed.on = (eventName, callback) => {
+    if (eventName === 'error') {
+      listeners.push(callback);
     }
+  };
 
-    return f;
+  return composed;
 }
+
+module.exports = { compose };

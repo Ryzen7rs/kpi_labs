@@ -1,16 +1,20 @@
-const inc = x => ++x;
-const twice = x => x * 2;
-const cube = x => x ** 3;
+const inc = (n) => n + 1;
+const twice = (n) => n * 2;
+const cube = (n) => n ** 3;
 
-function pipe(...fns) {
-    if (!fns.every(x => typeof x === 'function')) {
-        throw new Error('All arguments must be functions');
+function pipe(...pipeline) {
+  for (const stage of pipeline) {
+    if (typeof stage !== 'function') {
+      throw new Error('All arguments must be functions');
     }
+  }
 
-    return (x) => fns.reduce((x, fn) => fn(x), x);
+  return (input) => pipeline.reduce((acc, stage) => stage(acc), input);
 }
 
 const f = pipe(inc, twice, cube);
-const f2 = pipe(inc,inc);
+const f2 = pipe(inc, inc);
 console.log(f(5));
 console.log(f2(7));
+
+module.exports = { pipe };
