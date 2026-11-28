@@ -1,11 +1,12 @@
-function ages(people) {
-    const result = {};
+function ages(persons) {
+  const lifespans = {};
 
-    for (const name in people) {
-        result[name] = people[name].died - people[name].born;
-    }
-    
-    return result;
+  for (const key in persons) {
+    const person = persons[key];
+    lifespans[key] = person.died - person.born;
+  }
+
+  return lifespans;
 }
 
 module.exports = { ages };

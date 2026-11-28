@@ -1,17 +1,17 @@
-function sumDoWhile(...args) {
-    let sum = 0;
-    let i = 0;
+function sumDoWhile(...numbers) {
+  if (numbers.length === 0) {
+    return 0;
+  }
 
-    if (args.length === 0) {
-        return 0;
-    }
+  let total = 0;
+  let idx = 0;
 
-    do {
-        sum += args[i];
-        i++;
-    } while (i < args.length);
-    
-    return sum;
+  do {
+    total += numbers[idx];
+    idx++;
+  } while (idx < numbers.length);
+
+  return total;
 }
 
 module.exports = { sumDoWhile };

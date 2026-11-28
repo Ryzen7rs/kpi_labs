@@ -1,15 +1,15 @@
 function max(matrix) {
-    let maxValue = matrix[0][0];
+  let highest = matrix[0][0];
 
-    for (const row of matrix) {
-        for (const value of row) {
-            if (value > maxValue) {
-                maxValue = value;
-            }
-        }
+  for (const line of matrix) {
+    for (const item of line) {
+      if (item > highest) {
+        highest = item;
+      }
     }
-    
-    return maxValue;
+  }
+
+  return highest;
 }
 
 module.exports = { max };

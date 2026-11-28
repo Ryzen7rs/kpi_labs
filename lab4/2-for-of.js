@@ -1,11 +1,11 @@
-function sumForOf(...args) {
-    let sum = 0;
+function sumForOf(...values) {
+  let total = 0;
 
-    for (const arg of args) {
-        sum += arg;
-    }
-    
-    return sum;
+  for (const item of values) {
+    total += item;
+  }
+
+  return total;
 }
 
 module.exports = { sumForOf };

@@ -1,13 +1,13 @@
-function sumWhile(...args) {
-    let sum = 0;
-    let i = 0;
+function sumWhile(...items) {
+  let result = 0;
+  let index = 0;
 
-    while (i < args.length) {
-        sum += args[i];
-        i++;
-    }
-    
-    return sum;
+  while (index < items.length) {
+    result += items[index];
+    index++;
+  }
+
+  return result;
 }
 
 module.exports = { sumWhile };

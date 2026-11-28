@@ -1,5 +1,5 @@
-function sumReduce(...args) {
-    return args.reduce((sum, number) => sum + number, 0);
+function sumReduce(...values) {
+  return values.reduce((acc, current) => acc + current, 0);
 }
 
 module.exports = { sumReduce };
