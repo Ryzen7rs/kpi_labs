@@ -1,7 +1,7 @@
-function store(value) {
-    return function() {
-        return value;
-    };
+function store(secret) {
+  return function () {
+    return secret;
+  };
 }
 
 module.exports = { store };

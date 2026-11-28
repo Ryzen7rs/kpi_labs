@@ -1,7 +1,7 @@
-function iterate(object,callback) {
-    for (const key in object) {
-        callback(key,object[key],object);
-    }
+function iterate(target, handler) {
+  for (const prop in target) {
+    handler(prop, target[prop], target);
+  }
 }
 
 module.exports = { iterate };
