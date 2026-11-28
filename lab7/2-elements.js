@@ -1,7 +1,9 @@
-const removeElement = require('./1-remove.js').removeElement;
+const { removeElement } = require('./1-remove.js');
 
-function removeElements(array, ...items) {
-    items.forEach(item => removeElement(array, item));
+function removeElements(list, ...targets) {
+  for (const target of targets) {
+    removeElement(list, target);
+  }
 }
 
 module.exports = { removeElements };

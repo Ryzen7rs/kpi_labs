@@ -1,5 +1,6 @@
-function difference (array1, array2) {
-    return array1.filter(element => !array2.includes(element));
+function difference(source, excluded) {
+  const excludedSet = new Set(excluded);
+  return source.filter((item) => !excludedSet.has(item));
 }
 
 module.exports = { difference };

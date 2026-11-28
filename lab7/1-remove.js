@@ -1,9 +1,9 @@
-function removeElement(array, item) {
-    array.forEach((element, index) => {
-        if (element === item) {
-            array.splice(index, 1);
-        }
-    });
+function removeElement(list, target) {
+  for (const [idx, current] of list.entries()) {
+    if (current === target) {
+      list.splice(idx, 1);
+    }
+  }
 }
 
 module.exports = { removeElement };

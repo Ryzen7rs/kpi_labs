@@ -1,5 +1,6 @@
-function unique(array) {
-    return array.filter((item, index) => array.indexOf(item) === index);
+function unique(list) {
+  const distinct = new Set(list);
+  return [...distinct];
 }
 
 module.exports = { unique };
